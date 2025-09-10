@@ -2,6 +2,7 @@
 name = "bcut_asr"
 version = "0.1.0"
 edition = "2024"
+description = "使用B剪上的接口来识别语音字幕，保存为.srt和.txt文件"
 
 [dependencies]
 serde = { version = "1.0", features = ["derive"] }
