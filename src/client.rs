@@ -123,7 +123,7 @@ impl BcutASR {
     }
 
     fn cache_file_path(&self) -> String {
-        std::path::Path::new(&self.cache_dir)
+        Path::new(&self.cache_dir)
             .join("asr_cache.json")
             .to_string_lossy()
             .into()
@@ -332,7 +332,7 @@ impl BcutASR {
         self.upload_parts().await?;
         self.commit_upload().await?;
         self.create_task().await?;
-
+        info!("等待语音识别任务完成中，请稍后......");
         // 轮询结果
         let mut result = None;
         for _ in 0..500 {

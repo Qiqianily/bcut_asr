@@ -42,7 +42,7 @@ pub async fn video2audio_to_mp3<P: AsRef<Path>>(input: &P) -> anyhow::Result<Str
             .await
             .map_err(|e| anyhow::anyhow!("无法创建输出目录 {:?}: {}", parent, e))?;
     }
-
+    info!("开始转换为音频文件，请稍等...");
     // 🚀 调用 ffmpeg，捕获输出
     let output_result = Command::new("ffmpeg")
         .arg("-i")
